@@ -1,6 +1,6 @@
 # RTARS-31 — Secondo fallimento: alimentazione intermittente e scoppiettii (25 novembre 2026)
 
-**Stato attuale: HOLD — EXTRUSION FAULT / PRINT FAILED.** Non procedere con le stampe dei componenti TARS e non modificare i preset di RTARS-30 fino alla localizzazione del guasto.
+**Stato al 25 novembre: HOLD — EXTRUSION FAULT / PRINT FAILED.** Vedi aggiornamento del 19 dicembre in fondo al documento. Non procedere con le stampe dei componenti TARS e non modificare i preset di RTARS-30 fino alla localizzazione del guasto.
 
 ## Fatti direttamente dichiarati dall'operatore
 - Il PLA Metallic ELEGOO Metal Bronze è stato asciugato **per 10 ore** per ridurne l'umidità. **Temperatura effettiva e setpoint di questa nuova essiccazione non specificati**; non assumere che fosse a 45 °C come l'evento precedente né sommare automaticamente 4 + 10 ore.
@@ -33,7 +33,7 @@
 
 **Vincoli:** Non effettuare stampe di più ore, non alzare il flow, non riessiccare indiscriminatamente e non aumentare la temperatura oltre i range produttore. Non dare per risolto un intasamento senza prova di estrusione libera. PLA base di controllo è suggerimento, non prova eseguita. Evitare contatto con ugello e hotend caldi; non forzare l'estrusore a caldo.
 
-## Registro gate RTARS-31
+## Registro gate RTARS-31 al 25 novembre
 - First attempt 3 parts: **ABORTED**.
 - Second attempt 1 part: **FAIL — flow stopped / irregular, popping reported**.
 - Drying 10 h: **OPERATOR_REPORT**, material moisture **NOT MEASURED**.
@@ -42,3 +42,27 @@
 - RTARS-31 **In corso**, PR #32 **Draft**, RTARS-32 produzione **BLOCKED**.
 
 Al momento il passo discriminante minimo è il **test E02** e la localizzazione del rumore E01: solo allora la diagnosi può essere aggiornata.
+
+
+## Aggiornamento 2026-12-19 — estrusione libera (evidenza operatore)
+
+**Fonte:** risultato test dichiarato dall'operatore in chat, non misura strumentale indipendente. Setpoint 210 °C; lunghezza effettivamente estrusa non riportata. Nessuna foto/video o misura della temperatura reale forniti.
+
+| Gate | Risultato aggiornato |
+|---|---|
+| E01 | PASS per localizzazione osservata: bolle all'uscita ugello, nessun click estrusore; causa non confermata |
+| E02 | FAIL complessivo (flusso regolare, ma bolle presenti; criterio richiede anche assenza di bolle) |
+| E03 | PARTIAL: ventola hotend PASS dichiarativo; verifica percorso bobina/PTFE/ingranaggi non esplicitamente riportata |
+| E04 | PLA base disponibile; test NOT TESTED |
+| E05 | NOT TESTED; non smontare o sostituire ugello preventivamente; rivalutare dopo E04 |
+| E06 | NOT TESTED / HOLD; richiede E02 e E03 PASS |
+
+### Decisione e prossima prova
+Il flusso regolare e l'assenza di click riducono il sospetto di ostruzione importante o slittamento durante questa breve prova, senza escludere guasti intermittenti o heat creep. Le bolle rendono più plausibile un problema del materiale (umidità residua o degradazione), non lo dimostrano. Nessuna misura di umidità.
+
+E04: verificare visivamente il percorso accessibile del filamento a macchina ferma/fredda, quindi usare PLA normale noto per funzionare e conservato asciutto. Caricare secondo procedura macchina senza forzare; scegliere 210 °C solo se ammesso dal produttore del PLA di controllo, altrimenti il suo setpoint appropriato (registrarlo). Spurgare il cambio materiale fino a estrusione del nuovo PLA senza residui visibili, quindi eseguire un breve feed osservato di circa 30–50 mm, nozzle lontano dal piatto. Registrare materiale, temperatura, flusso, bolle, click, eventuali anomalie. Interrompere se blocco, rumori anomali o perdita di materiale attorno all'hotend; evitare parti calde.
+- PLA base regolare e senza bolle: più probabile problema del Metallic Bronze; verificare conservazione/asciugatura secondo scheda corrente del materiale e ripetere E02 col Bronze prima di calibrare.
+- PLA base con bolle o flusso irregolare: non isolato al Bronze; verificare asciuttezza/qualità del controllo e seguire diagnostica ufficiale ELEGOO per macchina/ugello.
+- In entrambi i casi nessuna produzione TARS, nessun aumento flow, nessuna variazione preset RTARS-30 finché non soddisfatti i gate.
+
+Stato: HOLD — bolle persistenti; RTARS-31 In corso, RTARS-32 bloccata operativamente; PR #32 Draft. AC misure/foto/fit ancora non soddisfatti.
