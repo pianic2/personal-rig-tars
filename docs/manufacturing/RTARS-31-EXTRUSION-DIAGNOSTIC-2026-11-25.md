@@ -66,3 +66,29 @@ E04: verificare visivamente il percorso accessibile del filamento a macchina fer
 - In entrambi i casi nessuna produzione TARS, nessun aumento flow, nessuna variazione preset RTARS-30 finché non soddisfatti i gate.
 
 Stato: HOLD — bolle persistenti; RTARS-31 In corso, RTARS-32 bloccata operativamente; PR #32 Draft. AC misure/foto/fit ancora non soddisfatti.
+
+
+## Aggiornamento 2026-12-19 — E04 controllo comparativo PLA nero
+
+Fonte: dichiarazione operatore in chat. ELEGOO PLA Nero, setpoint 210 °C, percorso alimentazione PASS, flusso regolare, nessuna bolla, nessun click estrusore. Durata/lunghezza di estrusione reale, temperatura misurata e umidità del materiale non fornite.
+
+| Gate | Stato attuale |
+|---|---|
+| E01 | PASS (origine osservata, causa non provata) |
+| E02 Bronze | FAIL storico ancora valido: bolle presenti nonostante flusso regolare |
+| E03 | PASS operativo dichiarativo: ventola (test precedente) e percorso di alimentazione (E04); nessun collaudo prolungato |
+| E04 | PASS per PLA Nero a 210 °C: flusso regolare, senza bolle/click |
+| E05 | DEFERRED: nessuna evidenza attuale che giustifichi pulizia invasiva o sostituzione ugello; riesaminare se il difetto ricompare anche sul PLA nero |
+| E06 | HOLD per Bronze: attendere E02 PASS dopo ricondizionamento |
+
+Interpretazione: con la stessa macchina e lo stesso setpoint il controllo nero non manifesta il difetto. L'ipotesi materiale Bronze (umidità, stato della bobina o caratteristiche del materiale) è prioritaria; non dimostra causalità esclusiva né esclude un problema intermittente a carico prolungato. Nessun preset alterato.
+
+### Prossimo gate — ricondizionamento controllato Bronze e ripetizione E02
+La scheda specifica ELEGOO PLA Metallic, consultata il 19/12/2026, indica 50 ± 5 °C per 8 h e conservazione/stampa con umidità relativa ambiente del materiale ≤20% in contenitore sigillato con essiccante: https://www.elegoo.com/en-gb/products/pla-metal-filament-1-75-mm-colored-1-kg . Non confondere RH dell'aria con umidità interna del filamento. Il ciclo storico di 10 h non ha setpoint documentato.
+
+- Se non esiste un ciclo recente documentato conforme con conservazione successiva asciutta, eseguire un singolo ciclo controllato a 50 °C per 8 h in essiccatore idoneo, secondo istruzioni della bobina e del dispositivo; registrare setpoint, durata, temperatura reale se misurabile, RH e conservazione. Non sommare tempi né aumentare indiscriminatamente temperatura o durata. Se già eseguito e documentabile, non ripeterlo automaticamente.
+- Ripetere E02 con Bronze, stessa macchina e 210 °C: spurgo finché il nuovo colore è stabile, poi circa 30–50 mm di feed libero con ugello lontano dal piatto, senza forzare; annotare flusso/bolle/click. Operatore presente, evitare contatti con parti calde.
+- PASS = estrusione regolare senza bolle/click/arresti; dopo PASS E02 ed E03, avviare E06 su semplice quadrato, non componenti TARS.
+- FAIL = bolle persistenti o irregolarità: sospendere produzione Bronze; valutare confronto con altra bobina Bronze nota, assistenza produttore o materiale alternativo da qualificare; nessun ulteriore ciclo arbitrario. Se anche il PLA nero diventa irregolare riesaminare E05 come da guida ufficiale.
+
+RTARS-31 In corso, PR #32 Draft, RTARS-32 HOLD operativo. Nessun fit/dimensione/stampa definitiva qualificati.
